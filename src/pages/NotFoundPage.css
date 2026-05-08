@@ -1,0 +1,39 @@
+/* ─── 404 Page ─────────────────────────────────────────────────── */
+.notfound-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg);
+}
+
+.notfound-content {
+  text-align: center;
+  max-width: 400px;
+}
+
+.notfound-emoji {
+  font-size: 4rem;
+  display: block;
+  margin-bottom: var(--space-md);
+}
+
+.notfound-title {
+  font-size: var(--font-3xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.notfound-text {
+  font-size: var(--font-base);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-xl);
+  line-height: 1.6;
+}
+
+.notfound-btn {
+  padding: 14px 32px;
+  font-size: var(--font-base);
+  border-radius: var(--radius-pill);
+}

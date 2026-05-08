@@ -1,0 +1,35 @@
+/* ─── Footer ───────────────────────────────────────────────────── */
+.footer {
+  padding: var(--space-xl) var(--space-lg);
+  border-top: 1px solid var(--border);
+  text-align: center;
+  margin-top: auto;
+}
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.footer-brand {
+  font-size: var(--font-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.footer-separator {
+  color: var(--text-muted);
+}
+
+.footer-text {
+  font-size: var(--font-sm);
+  color: var(--text-muted);
+}
+
+.footer-copy {
+  font-size: var(--font-xs);
+  color: var(--text-muted);
+}

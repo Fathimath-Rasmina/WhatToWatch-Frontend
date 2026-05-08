@@ -1,0 +1,223 @@
+/* --- StarRating --- */
+.star-rating {
+  display: inline-flex;
+}
+
+/* --- ContentCard --- */
+.content-card {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+  width: 100%;
+}
+
+.content-card-image-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-elevated);
+}
+
+.content-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-base);
+}
+
+.content-card:hover .content-card-image {
+  transform: scale(1.05);
+}
+
+.content-card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 40%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--space-sm);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.content-card:hover .content-card-overlay {
+  opacity: 1;
+}
+
+.content-card-rating {
+  margin-bottom: var(--space-xs);
+}
+
+.content-card-info {
+  padding: var(--space-sm) 0;
+}
+
+.content-card-title {
+  font-size: var(--font-base);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 2px;
+}
+
+.content-card-year {
+  font-size: var(--font-sm);
+}
+
+/* --- ScrollRow --- */
+.scroll-row-container {
+  margin: var(--space-2xl) 0;
+}
+
+.scroll-row-title {
+  margin-bottom: var(--space-md);
+  padding: 0 var(--space-md);
+}
+
+.scroll-row-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.scroll-row {
+  display: flex;
+  gap: var(--space-md);
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  padding: var(--space-sm) var(--space-md);
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.scroll-row::-webkit-scrollbar {
+  display: none;
+}
+
+.scroll-row-item {
+  flex: 0 0 calc(100% / 2.5); /* Mobile default */
+  max-width: 250px;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 600px) {
+  .scroll-row-item {
+    flex: 0 0 calc(100% / 4);
+  }
+}
+
+@media (min-width: 1024px) {
+  .scroll-row-item {
+    flex: 0 0 calc(100% / 6);
+  }
+}
+
+.scroll-row-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--bg-glass);
+  backdrop-filter: var(--glass-blur);
+  color: var(--text-primary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-round);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--transition-base), background var(--transition-base), transform var(--transition-base);
+}
+
+.scroll-row-wrapper:hover .scroll-row-btn {
+  opacity: 1;
+}
+
+.scroll-row-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.scroll-row-btn-left {
+  left: var(--space-md);
+}
+
+.scroll-row-btn-right {
+  right: var(--space-md);
+}
+
+/* --- HeroSection --- */
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 70vh;
+  min-height: 500px;
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: var(--space-2xl);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.hero-overlay-left {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, var(--bg-primary) 0%, transparent 60%);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding-bottom: var(--space-2xl);
+  max-width: 800px;
+}
+
+.hero-title {
+  margin-bottom: var(--space-sm);
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+.hero-overview {
+  text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+  font-size: var(--font-lg);
+  opacity: 0.9;
+}
+
+/* --- SearchBar --- */
+.search-bar-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+}
+
+.search-bar-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-bar-input {
+  padding-left: 48px;
+}
